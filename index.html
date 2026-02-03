@@ -1,0 +1,1777 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BurgerHonduras - Las Mejores Hamburguesas</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Montserrat:wght@800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        :root {
+            --primary: #FF7A00;
+            --primary-dark: #E56A00;
+            --secondary: #000000;
+            --secondary-light: #333333;
+            --accent: #FFAA5C;
+            --light: #FFF8F0;
+            --gray: #777777;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--secondary);
+            line-height: 1.6;
+        }
+        
+        /* Header y Navegación */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            padding: 15px 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            color: white;
+            font-size: 1.8rem;
+            font-weight: 800;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .logo i {
+            color: var(--primary);
+            margin-right: 10px;
+            font-size: 2.2rem;
+        }
+        
+        .logo span {
+            color: var(--primary);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background-color: var(--primary);
+            bottom: -5px;
+            left: 0;
+            transition: width 0.3s ease;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        .cta-button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .cta-button:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 122, 0, 0.3);
+        }
+        
+        /* Hero Section - Más Realista */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1571091718767-18b5b1457add?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2072&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+            margin-top: 70px;
+            position: relative;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: rgba(0, 0, 0, 0.6);
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+            border: 2px solid var(--primary);
+        }
+        
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase;
+            line-height: 1.2;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero h1 span {
+            color: var(--primary);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+        }
+        
+        .hero-button {
+            padding: 15px 35px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 122, 0, 0.3);
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn-secondary:hover {
+            background-color: white;
+            color: var(--secondary);
+            transform: translateY(-3px);
+        }
+        
+        .hero-badge {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--primary);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Sección de Productos */
+        .products {
+            padding: 100px 0;
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.8rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .section-title p {
+            color: var(--gray);
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+        
+        .product-card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            position: relative;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            border-color: var(--primary);
+        }
+        
+        .product-img {
+            height: 220px;
+            overflow: hidden;
+        }
+        
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .product-card:hover .product-img img {
+            transform: scale(1.05);
+        }
+        
+        .product-info {
+            padding: 25px;
+        }
+        
+        .product-title {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+        
+        .product-description {
+            color: var(--gray);
+            margin-bottom: 20px;
+            font-size: 1rem;
+            height: 60px;
+            overflow: hidden;
+        }
+        
+        .product-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .price::before {
+            content: "L.";
+            font-size: 1.2rem;
+            margin-right: 2px;
+        }
+        
+        .product-tag {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: var(--primary);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        /* Sección de Bebidas */
+        .drinks {
+            padding: 100px 0;
+            background-color: var(--light);
+        }
+        
+        .drinks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .drink-card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            border: 2px solid transparent;
+        }
+        
+        .drink-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            border-color: var(--primary);
+        }
+        
+        .drink-img {
+            height: 180px;
+            overflow: hidden;
+        }
+        
+        .drink-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .drink-card:hover .drink-img img {
+            transform: scale(1.05);
+        }
+        
+        .drink-info {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .drink-title {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+        
+        .drink-description {
+            color: var(--gray);
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+            flex-grow: 1;
+        }
+        
+        .drink-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .drink-price .price {
+            font-size: 1.6rem;
+        }
+        
+        /* Modal de Información de Producto */
+        .product-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: 20px;
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            animation: modalFade 0.3s ease;
+        }
+        
+        @keyframes modalFade {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: var(--primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+        
+        .close-modal:hover {
+            background-color: var(--secondary);
+            transform: rotate(90deg);
+        }
+        
+        .modal-product-img {
+            height: 300px;
+            overflow: hidden;
+        }
+        
+        .modal-product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .modal-product-info {
+            padding: 30px;
+        }
+        
+        .modal-product-title {
+            font-size: 2.2rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .modal-product-price {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .modal-product-price::before {
+            content: "L.";
+            font-size: 1.8rem;
+            margin-right: 5px;
+        }
+        
+        .modal-product-description {
+            font-size: 1.1rem;
+            color: var(--secondary-light);
+            margin-bottom: 25px;
+            line-height: 1.8;
+        }
+        
+        .modal-ingredients {
+            margin-bottom: 30px;
+        }
+        
+        .modal-ingredients h3 {
+            font-size: 1.4rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+        
+        .modal-ingredients ul {
+            list-style-type: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+        }
+        
+        .modal-ingredients li {
+            padding: 8px 15px;
+            background-color: var(--light);
+            border-radius: 30px;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .modal-ingredients li i {
+            color: var(--primary);
+            margin-right: 10px;
+            font-size: 0.8rem;
+        }
+        
+        .modal-order {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 20px;
+            border-top: 2px solid var(--light);
+        }
+        
+        /* Sección de Características con Foto */
+        .features {
+            padding: 100px 0;
+            background-color: white;
+        }
+        
+        .features-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .features-img {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            height: 500px;
+        }
+        
+        .features-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .features-img:hover img {
+            transform: scale(1.03);
+        }
+        
+        .features-content h2 {
+            font-size: 2.8rem;
+            color: var(--secondary);
+            margin-bottom: 30px;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .features-list {
+            list-style: none;
+        }
+        
+        .features-list li {
+            margin-bottom: 25px;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .features-list i {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-right: 15px;
+            margin-top: 5px;
+        }
+        
+        .feature-text h3 {
+            font-size: 1.4rem;
+            color: var(--secondary);
+            margin-bottom: 8px;
+        }
+        
+        .feature-text p {
+            color: var(--gray);
+            line-height: 1.7;
+        }
+        
+        /* Galería de Fotos */
+        .gallery {
+            padding: 100px 0;
+            background-color: var(--light);
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 50px;
+        }
+        
+        .gallery-item {
+            height: 250px;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        
+        .gallery-overlay p {
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        /* Sección de Ubicación */
+        .location {
+            padding: 100px 0;
+            background-color: white;
+        }
+        
+        .location-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .location-info h2 {
+            font-size: 2.8rem;
+            color: var(--secondary);
+            margin-bottom: 30px;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .location-info p {
+            color: var(--gray);
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        .location-details {
+            margin-top: 30px;
+        }
+        
+        .location-details div {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .location-details i {
+            color: var(--primary);
+            font-size: 1.3rem;
+            margin-right: 15px;
+            width: 30px;
+        }
+        
+        .map-container {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            height: 450px;
+        }
+        
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        /* Formulario de Contacto */
+        .contact-form-section {
+            padding: 100px 0;
+            background-color: var(--light);
+        }
+        
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-container h2 {
+            font-size: 2.8rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+            font-family: 'Montserrat', sans-serif;
+            text-align: center;
+        }
+        
+        .form-container p {
+            color: var(--gray);
+            margin-bottom: 40px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--secondary);
+            font-weight: 600;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255, 122, 0, 0.1);
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+        
+        .submit-btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 122, 0, 0.3);
+        }
+        
+        /* Botones al Final */
+        .final-cta {
+            padding: 100px 0;
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url('https://images.unsplash.com/photo-1550547660-d9450f859349?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            text-align: center;
+            color: white;
+        }
+        
+        .final-cta h2 {
+            font-size: 3rem;
+            margin-bottom: 30px;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .final-cta p {
+            font-size: 1.3rem;
+            margin-bottom: 50px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.9;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .cta-buttons .cta-button {
+            padding: 18px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            min-width: 200px;
+        }
+        
+        .cta-buttons .btn-secondary {
+            background-color: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+        
+        .cta-buttons .btn-secondary:hover {
+            background-color: white;
+            color: var(--secondary);
+        }
+        
+        /* Información de Contacto */
+        .contact-info {
+            padding: 60px 0;
+            background-color: var(--secondary);
+            color: white;
+            text-align: center;
+        }
+        
+        .contact-info h3 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            font-family: 'Montserrat', sans-serif;
+            color: var(--primary);
+        }
+        
+        .contact-details {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+        
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .contact-item i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .copyright {
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3.2rem;
+            }
+            
+            .features-container,
+            .location-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .features-img {
+                height: 400px;
+                order: -1;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 5px 15px;
+            }
+            
+            .hero {
+                margin-top: 120px;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+            
+            .hero-button {
+                width: 80%;
+                max-width: 300px;
+            }
+            
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .modal-product-info {
+                padding: 20px;
+            }
+            
+            .modal-product-title {
+                font-size: 1.8rem;
+            }
+            
+            .form-container {
+                padding: 30px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .product-card, .feature-card, .drink-card {
+                padding: 20px;
+            }
+            
+            .final-cta h2 {
+                font-size: 2.2rem;
+            }
+            
+            .modal-ingredients ul {
+                grid-template-columns: 1fr;
+            }
+            
+            .location-info h2,
+            .form-container h2 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header y Navegación -->
+    <header>
+        <div class="container nav-container">
+            <div class="logo">
+                <i class="fas fa-hamburger"></i>
+                Burger<span>Honduras</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#productos">Hamburguesas</a></li>
+                    <li><a href="#bebidas">Bebidas</a></li>
+                    <li><a href="#caracteristicas">¿Por qué elegirnos?</a></li>
+                    <li><a href="#galeria">Galería</a></li>
+                    <li><a href="#ubicacion">Ubicación</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+            <a href="#ordenar" class="cta-button">Ordenar Ahora</a>
+        </div>
+    </header>
+
+    <!-- Hero Section - Más Realista -->
+    <section class="hero" id="inicio">
+        <div class="container hero-content">
+            <h1>Las mejores <span>hamburguesas</span> de Honduras</h1>
+            <p>Disfruta de auténticas hamburguesas artesanales preparadas con ingredientes frescos y el sabor hondureño que nos caracteriza. Cada bocado es una experiencia única.</p>
+            <div class="hero-buttons">
+                <a href="#productos" class="hero-button btn-primary">Ver Menú</a>
+                <a href="tel:+50412345678" class="hero-button btn-secondary">Llamar para Pedir</a>
+            </div>
+        </div>
+        <div class="hero-badge">
+            <i class="fas fa-shipping-fast"></i> Delivery Gratis en pedidos mayores a L.200
+        </div>
+    </section>
+
+    <!-- Sección de Productos -->
+    <section class="products" id="productos">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nuestras Hamburguesas</h2>
+                <p>Haz clic en cualquier hamburguesa para ver toda su información, ingredientes y precio en Lempiras.</p>
+            </div>
+            <div class="products-grid">
+                <!-- Producto 1 -->
+                <div class="product-card" data-product="1">
+                    <div class="product-tag">Más Vendida</div>
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Burger Catracha">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Burger Catracha</h3>
+                        <p class="product-description">Carne 100% de res hondureña, queso, lechuga, tomate, cebolla, aguacate y nuestra salsa especial catracha.</p>
+                        <div class="product-price">
+                            <div class="price">120</div>
+                            <div class="cta-button">Ver Detalles</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Producto 2 -->
+                <div class="product-card" data-product="2">
+                    <div class="product-tag">Nuevo</div>
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Burger BBQ Hondureña">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">BBQ Hondureña</h3>
+                        <p class="product-description">Doble carne, cebolla caramelizada, tocino, queso cheddar y nuestra salsa BBQ casera con un toque hondureño.</p>
+                        <div class="product-price">
+                            <div class="price">180</div>
+                            <div class="cta-button">Ver Detalles</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Producto 3 -->
+                <div class="product-card" data-product="3">
+                    <div class="product-tag">Especial</div>
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Burger Veggie">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Veggie Tropical</h3>
+                        <p class="product-description">Hamburguesa de frijoles y maíz, con aguacate, plátano maduro, lechuga y mayonesa de cilantro.</p>
+                        <div class="product-price">
+                            <div class="price">135</div>
+                            <div class="cta-button">Ver Detalles</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Producto 4 -->
+                <div class="product-card" data-product="4">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Burger Mega">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Mega Burger</h3>
+                        <p class="product-description">Triple carne, triple queso, doble tocino, huevo, lechuga, tomate, cebolla y todas nuestras salsas.</p>
+                        <div class="product-price">
+                            <div class="price">250</div>
+                            <div class="cta-button">Ver Detalles</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Bebidas -->
+    <section class="drinks" id="bebidas">
+        <div class="container">
+            <div class="section-title">
+                <h2>Bebidas Refrescantes</h2>
+                <p>Acompaña tu hamburguesa con nuestras deliciosas bebidas, desde gaseosas hasta jugos naturales.</p>
+            </div>
+            <div class="drinks-grid">
+                <!-- Bebida 1 -->
+                <div class="drink-card">
+                    <div class="drink-img">
+                        <img src="https://images.unsplash.com/photo-1624517452488-04869289c4ca?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Gaseosas">
+                    </div>
+                    <div class="drink-info">
+                        <h3 class="drink-title">Gaseosas Variadas</h3>
+                        <p class="drink-description">Coca-Cola, Pepsi, Sprite, Fanta Naranja, Fanta Uva. Disponibles en presentación personal (500ml) o familiar (1.5L).</p>
+                        <div class="drink-price">
+                            <div class="price">25</div>
+                            <div class="cta-button">Agregar</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Bebida 2 -->
+                <div class="drink-card">
+                    <div class="drink-img">
+                        <img src="https://images.unsplash.com/photo-1628992682633-bf2d40cb595f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Jugos Naturales">
+                    </div>
+                    <div class="drink-info">
+                        <h3 class="drink-title">Jugos Naturales</h3>
+                        <p class="drink-description">Naranja, piña, sandía, melón, tamarindo y maracuyá. Preparados al momento con fruta fresca.</p>
+                        <div class="drink-price">
+                            <div class="price">40</div>
+                            <div class="cta-button">Agregar</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Bebida 3 -->
+                <div class="drink-card">
+                    <div class="drink-img">
+                        <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Limonadas">
+                    </div>
+                    <div class="drink-info">
+                        <h3 class="drink-title">Limonadas Especiales</h3>
+                        <p class="drink-description">Limonada natural, limonada con hierbabuena, limonada con jengibre y limonada de maracuyá.</p>
+                        <div class="drink-price">
+                            <div class="price">35</div>
+                            <div class="cta-button">Agregar</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Bebida 4 -->
+                <div class="drink-card">
+                    <div class="drink-img">
+                        <img src="https://images.unsplash.com/photo-1596803244535-f0d42c64ac71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Cervezas">
+                    </div>
+                    <div class="drink-info">
+                        <h3 class="drink-title">Cervezas Nacionales</h3>
+                        <p class="drink-description">Salva Vida, Port Royal, Barena y más. Disponibles en lata (12oz) o botella (350ml). Solo para mayores de edad.</p>
+                        <div class="drink-price">
+                            <div class="price">35</div>
+                            <div class="cta-button">Agregar</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modales de Información de Productos -->
+    <!-- Modal Producto 1 -->
+    <div class="product-modal" id="modal-1">
+        <div class="modal-content">
+            <div class="close-modal">&times;</div>
+            <div class="modal-product-img">
+                <img src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Burger Catracha">
+            </div>
+            <div class="modal-product-info">
+                <h2 class="modal-product-title">Burger Catracha</h2>
+                <div class="modal-product-price">120</div>
+                <p class="modal-product-description">La auténtica hamburguesa hondureña. Preparada con carne 100% de res criada en las mejores fincas de Honduras. Cada ingrediente ha sido seleccionado para ofrecerte el verdadero sabor catracho en cada bocado.</p>
+                
+                <div class="modal-ingredients">
+                    <h3>Ingredientes:</h3>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Carne de res hondureña (200g)</li>
+                        <li><i class="fas fa-check"></i> Queso amarillo fundido</li>
+                        <li><i class="fas fa-check"></i> Aguacate fresco</li>
+                        <li><i class="fas fa-check"></i> Lechuga crujiente</li>
+                        <li><i class="fas fa-check"></i> Tomate fresco</li>
+                        <li><i class="fas fa-check"></i> Cebolla blanca</li>
+                        <li><i class="fas fa-check"></i> Salsa especial catracha</li>
+                        <li><i class="fas fa-check"></i> Pan brioche artesanal</li>
+                    </ul>
+                </div>
+                
+                <div class="modal-order">
+                    <div>
+                        <p><strong>Tiempo de preparación:</strong> 12-15 minutos</p>
+                        <p><strong>Calorías aproximadas:</strong> 650 kcal</p>
+                    </div>
+                    <a href="https://wa.me/50412345678?text=Hola,%20quiero%20ordenar%20una%20Burger%20Catracha" class="cta-button" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Ordenar por WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal Producto 2 -->
+    <div class="product-modal" id="modal-2">
+        <div class="modal-content">
+            <div class="close-modal">&times;</div>
+            <div class="modal-product-img">
+                <img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Burger BBQ Hondureña">
+            </div>
+            <div class="modal-product-info">
+                <h2 class="modal-product-title">BBQ Hondureña</h2>
+                <div class="modal-product-price">180</div>
+                <p class="modal-product-description">Una explosión de sabores con nuestra salsa BBQ casera preparada con ingredientes hondureños. La combinación perfecta entre lo dulce y lo ahumado, con el toque crujiente del tocino y la suavidad del queso cheddar.</p>
+                
+                <div class="modal-ingredients">
+                    <h3>Ingredientes:</h3>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Doble carne de res (2x150g)</li>
+                        <li><i class="fas fa-check"></i> Queso cheddar fundido</li>
+                        <li><i class="fas fa-check"></i> Tocino crujiente</li>
+                        <li><i class="fas fa-check"></i> Cebolla caramelizada</li>
+                        <li><i class="fas fa-check"></i> Lechuga</li>
+                        <li><i class="fas fa-check"></i> Salsa BBQ casera</li>
+                        <li><i class="fas fa-check"></i> Pepinillos encurtidos</li>
+                        <li><i class="fas fa-check"></i> Pan de ajonjolí tostado</li>
+                    </ul>
+                </div>
+                
+                <div class="modal-order">
+                    <div>
+                        <p><strong>Tiempo de preparación:</strong> 15-18 minutos</p>
+                        <p><strong>Calorías aproximadas:</strong> 850 kcal</p>
+                    </div>
+                    <a href="https://wa.me/50412345678?text=Hola,%20quiero%20ordenar%20una%20BBQ%20Hondureña" class="cta-button" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Ordenar por WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal Producto 3 -->
+    <div class="product-modal" id="modal-3">
+        <div class="modal-content">
+            <div class="close-modal">&times;</div>
+            <div class="modal-product-img">
+                <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Burger Veggie">
+            </div>
+            <div class="modal-product-info">
+                <h2 class="modal-product-title">Veggie Tropical</h2>
+                <div class="modal-product-price">135</div>
+                <p class="modal-product-description">Nuestra opción vegetariana con un toque tropical hondureño. Preparada con frijoles y maíz, acompañada de plátano maduro y nuestra mayonesa de cilantro. Una opción deliciosa y saludable.</p>
+                
+                <div class="modal-ingredients">
+                    <h3>Ingredientes:</h3>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Hamburguesa de frijoles y maíz</li>
+                        <li><i class="fas fa-check"></i> Aguacate fresco</li>
+                        <li><i class="fas fa-check"></i> Plátano maduro frito</li>
+                        <li><i class="fas fa-check"></i> Lechuga</li>
+                        <li><i class="fas fa-check"></i> Tomate</li>
+                        <li><i class="fas fa-check"></i> Cebolla morada</li>
+                        <li><i class="fas fa-check"></i> Mayonesa de cilantro</li>
+                        <li><i class="fas fa-check"></i> Pan integral artesanal</li>
+                    </ul>
+                </div>
+                
+                <div class="modal-order">
+                    <div>
+                        <p><strong>Tiempo de preparación:</strong> 10-12 minutos</p>
+                        <p><strong>Calorías aproximadas:</strong> 520 kcal</p>
+                    </div>
+                    <a href="https://wa.me/50412345678?text=Hola,%20quiero%20ordenar%20una%20Veggie%20Tropical" class="cta-button" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Ordenar por WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal Producto 4 -->
+    <div class="product-modal" id="modal-4">
+        <div class="modal-content">
+            <div class="close-modal">&times;</div>
+            <div class="modal-product-img">
+                <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Burger Mega">
+            </div>
+            <div class="modal-product-info">
+                <h2 class="modal-product-title">Mega Burger</h2>
+                <div class="modal-product-price">250</div>
+                <p class="modal-product-description">Para los más hambrientos. Tres carnes jugosas, tres tipos de queso, tocino doble y un huevo frito. Un desafío delicioso que solo los verdaderos amantes de las hamburguesas podrán completar.</p>
+                
+                <div class="modal-ingredients">
+                    <h3>Ingredientes:</h3>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Triple carne de res (3x150g)</li>
+                        <li><i class="fas fa-check"></i> Queso cheddar, amarillo y gouda</li>
+                        <li><i class="fas fa-check"></i> Doble tocino</li>
+                        <li><i class="fas fa-check"></i> Huevo frito</li>
+                        <li><i class="fas fa-check"></i> Lechuga, tomate y cebolla</li>
+                        <li><i class="fas fa-check"></i> Salsa especial, BBQ y mostaza</li>
+                        <li><i class="fas fa-check"></i> Pepinillos y jalapeños</li>
+                        <li><i class="fas fa-check"></i> Pan brioche extra grande</li>
+                    </ul>
+                </div>
+                
+                <div class="modal-order">
+                    <div>
+                        <p><strong>Tiempo de preparación:</strong> 18-22 minutos</p>
+                        <p><strong>Calorías aproximadas:</strong> 1250 kcal</p>
+                    </div>
+                    <a href="https://wa.me/50412345678?text=Hola,%20quiero%20ordenar%20una%20Mega%20Burger" class="cta-button" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Ordenar por WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sección de Características con Foto -->
+    <section class="features" id="caracteristicas">
+        <div class="container">
+            <div class="features-container">
+                <div class="features-content">
+                    <h2>¿Por qué elegir BurgerHonduras?</h2>
+                    <ul class="features-list">
+                        <li>
+                            <i class="fas fa-seedling"></i>
+                            <div class="feature-text">
+                                <h3>Ingredientes 100% Hondureños</h3>
+                                <p>Utilizamos carne de res criada en fincas hondureñas y verduras frescas de productores locales.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-clock"></i>
+                            <div class="feature-text">
+                                <h3>Preparación Artesanal</h3>
+                                <p>Cada hamburguesa es preparada al momento, asegurando frescura y sabor en cada pedido.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-truck"></i>
+                            <div class="feature-text">
+                                <h3>Delivery Rápido</h3>
+                                <p>Entregamos en menos de 30 minutos en la mayoría de zonas. ¡Caliente y delicioso!</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-award"></i>
+                            <div class="feature-text">
+                                <h3>Calidad Garantizada</h3>
+                                <p>Más de 5 años sirviendo las mejores hamburguesas con la satisfacción de nuestros clientes.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="features-img">
+                    <img src="https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Preparación de hamburguesas">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galería de Fotos -->
+    <section class="gallery" id="galeria">
+        <div class="container">
+            <div class="section-title">
+                <h2>Galería de Nuestras Hamburguesas</h2>
+                <p>Un vistazo a nuestras deliciosas creaciones y ambiente.</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Hamburguesa 1">
+                    <div class="gallery-overlay">
+                        <p>Burger Especial</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1565299507177-b0ac66763828?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Hamburguesa 2">
+                    <div class="gallery-overlay">
+                        <p>Combo Familiar</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Hamburguesa 3">
+                    <div class="gallery-overlay">
+                        <p>Burger con Papas</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1571091655780-65d13c1d9a2e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Hamburguesa 4">
+                    <div class="gallery-overlay">
+                        <p>Preparación</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Hamburguesa 5">
+                    <div class="gallery-overlay">
+                        <p>Burger Doble</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Hamburguesa 6">
+                    <div class="gallery-overlay">
+                        <p>Pizza Burger</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Ubicación -->
+    <section class="location" id="ubicacion">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nuestra Ubicación</h2>
+                <p>Visítanos en nuestro local o pide delivery a tu domicilio.</p>
+            </div>
+            <div class="location-container">
+                <div class="location-info">
+                    <h2>Encuéntranos en Marcala, La Paz</h2>
+                    <p>Estamos ubicados en el Barrio Omoa de Marcala, La Paz. Un lugar acogedor donde podrás disfrutar de las mejores hamburguesas en un ambiente familiar y agradable.</p>
+                    <p>Nuestro local cuenta con área de comedor, terraza y servicio de parqueo para que tu experiencia sea completamente satisfactoria.</p>
+                    
+                    <div class="location-details">
+                        <div>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <p><strong>Dirección:</strong> B° Omoa, Marcala, La Paz, Honduras</p>
+                        </div>
+                        <div>
+                            <i class="fas fa-clock"></i>
+                            <p><strong>Horario:</strong> Lunes a Domingo: 11:00 AM - 10:00 PM</p>
+                        </div>
+                        <div>
+                            <i class="fas fa-phone"></i>
+                            <p><strong>Teléfono:</strong> +504 1234-5678</p>
+                        </div>
+                        <div>
+                            <i class="fas fa-truck"></i>
+                            <p><strong>Delivery:</strong> Disponible en toda Marcala y áreas cercanas</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d9018.65538647453!2d-88.03011647792336!3d14.15934666600822!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8f6505289409ac11%3A0x2afc8846f9563bc1!2sB%C2%B0Omoa%2C%20Marcala%2C%20La%20Paz!5e1!3m2!1ses-419!2sus!4v1769958928365!5m2!1ses-419!2sus" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formulario de Contacto -->
+    <section class="contact-form-section" id="contacto">
+        <div class="container">
+            <div class="form-container">
+                <h2>Contáctanos</h2>
+                <p>¿Tienes alguna pregunta, sugerencia o quieres hacer un pedido especial? Escríbenos y te responderemos lo antes posible.</p>
+                
+                <form id="contactForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Nombre completo *</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Teléfono *</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Correo electrónico</label>
+                        <input type="email" id="email" name="email">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="subject">Asunto *</label>
+                        <select id="subject" name="subject" required>
+                            <option value="">Seleccione un asunto</option>
+                            <option value="pedido">Realizar un pedido</option>
+                            <option value="consulta">Consulta general</option>
+                            <option value="sugerencia">Sugerencia</option>
+                            <option value="reclamo">Reclamo</option>
+                            <option value="trabajo">Solicitud de trabajo</option>
+                            <option value="otro">Otro</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Mensaje *</label>
+                        <textarea id="message" name="message" required placeholder="Escribe tu mensaje aquí..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" name="newsletter" checked>
+                            Suscribirme al newsletter para recibir promociones
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-paper-plane"></i> Enviar Mensaje
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Botones al Final -->
+    <section class="final-cta" id="ordenar">
+        <div class="container">
+            <h2>¿Listo para probar la mejor hamburguesa?</h2>
+            <p>Ordena ahora y recibe tu pedido en menos de 30 minutos. ¡Delivery gratis en pedidos mayores a L.200!</p>
+            <div class="cta-buttons">
+                <a href="tel:+50412345678" class="cta-button">
+                    <i class="fas fa-phone"></i> Llamar para Ordenar
+                </a>
+                <a href="https://wa.me/50412345678" class="cta-button btn-secondary" target="_blank">
+                    <i class="fab fa-whatsapp"></i> Ordenar por WhatsApp
+                </a>
+                <a href="#productos" class="cta-button">
+                    <i class="fas fa-utensils"></i> Ver Menú Completo
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Información de Contacto -->
+    <div class="contact-info">
+        <div class="container">
+            <h3>BurgerHonduras</h3>
+            <div class="contact-details">
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <p>B° Omoa, Marcala, La Paz</p>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <p>+504 1234-5678</p>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-clock"></i>
+                    <p>Lun-Dom: 11:00 AM - 10:00 PM</p>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <p>info@burgerhonduras.com</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 BurgerHonduras. Todos los derechos reservados. | Precios en Lempiras (L.)</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Efecto de header al hacer scroll
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.padding = '10px 0';
+                header.style.backgroundColor = 'rgba(0, 0, 0, 0.98)';
+            } else {
+                header.style.padding = '15px 0';
+                header.style.backgroundColor = 'rgba(0, 0, 0, 0.95)';
+            }
+        });
+        
+        // Smooth scroll para enlaces internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Funcionalidad de Modales para Productos
+        document.querySelectorAll('.product-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const productId = this.getAttribute('data-product');
+                const modal = document.getElementById(`modal-${productId}`);
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            });
+        });
+        
+        // Cerrar modales
+        document.querySelectorAll('.close-modal').forEach(button => {
+            button.addEventListener('click', function() {
+                this.closest('.product-modal').style.display = 'none';
+                document.body.style.overflow = 'auto';
+            });
+        });
+        
+        // Cerrar modal al hacer clic fuera
+        document.querySelectorAll('.product-modal').forEach(modal => {
+            modal.addEventListener('click', function(e) {
+                if(e.target === this) {
+                    this.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        });
+        
+        // Cerrar modal con tecla ESC
+        document.addEventListener('keydown', function(e) {
+            if(e.key === 'Escape') {
+                document.querySelectorAll('.product-modal').forEach(modal => {
+                    modal.style.display = 'none';
+                });
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // Simulación de orden
+        document.querySelectorAll('a[href*="wa.me"]').forEach(button => {
+            button.addEventListener('click', function(e) {
+                // No prevenimos el comportamiento por defecto para que abra WhatsApp
+                // Solo agregamos un pequeño efecto visual
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 200);
+            });
+        });
+        
+        // Galería interactiva
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const imgSrc = this.querySelector('img').src;
+                const imgAlt = this.querySelector('img').alt;
+                
+                // Crear modal para ver imagen en grande
+                const modal = document.createElement('div');
+                modal.style.cssText = `
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background-color: rgba(0,0,0,0.9);
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    z-index: 2000;
+                    cursor: pointer;
+                `;
+                
+                const img = document.createElement('img');
+                img.src = imgSrc;
+                img.alt = imgAlt;
+                img.style.cssText = `
+                    max-width: 90%;
+                    max-height: 90%;
+                    object-fit: contain;
+                    border-radius: 10px;
+                `;
+                
+                modal.appendChild(img);
+                document.body.appendChild(modal);
+                document.body.style.overflow = 'hidden';
+                
+                // Cerrar modal al hacer clic
+                modal.addEventListener('click', function() {
+                    document.body.removeChild(modal);
+                    document.body.style.overflow = 'auto';
+                });
+            });
+        });
+        
+        // Formulario de contacto
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Obtener valores del formulario
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            
+            // Simular envío del formulario
+            const submitBtn = this.querySelector('.submit-btn');
+            const originalText = submitBtn.innerHTML;
+            
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
+            submitBtn.disabled = true;
+            
+            // Simular tiempo de envío
+            setTimeout(() => {
+                // Mostrar mensaje de éxito
+                alert(`¡Gracias ${name}! Tu mensaje ha sido enviado correctamente. Te contactaremos al teléfono ${phone} en las próximas horas.`);
+                
+                // Restaurar botón
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+                
+                // Limpiar formulario
+                this.reset();
+            }, 1500);
+        });
+        
+        // Botones de agregar en bebidas
+        document.querySelectorAll('.drink-card .cta-button').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.stopPropagation(); // Evitar que se active cualquier otro evento
+                
+                const drinkCard = this.closest('.drink-card');
+                const drinkName = drinkCard.querySelector('.drink-title').textContent;
+                const drinkPrice = drinkCard.querySelector('.price').textContent;
+                
+                // Efecto visual
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 200);
+                
+                // Mostrar mensaje
+                alert(`¡${drinkName} agregada al carrito por L.${drinkPrice}! Continúa con tu pedido.`);
+            });
+        });
+    </script>
+</body>
+</html>
